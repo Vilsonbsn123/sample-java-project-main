@@ -29,7 +29,7 @@ public class ArticlePolicyTest {
     void canCreate() {
         assertFalse(policy.canCreate(null, article));
         assertFalse(policy.canCreate(normalUser, article));
-        assertFalse(policy.canCreate(adminUser, article));
+        assertTrue(policy.canCreate(adminUser, article));
     }
 
     @Test

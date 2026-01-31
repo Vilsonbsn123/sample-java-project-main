@@ -1,3 +1,4 @@
+export * from './articleCreateDTO';
 export * from './articleDTO';
 export * from './articleUpdateDTO';
 export * from './pageArticleDTO';

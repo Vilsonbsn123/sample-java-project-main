@@ -9,6 +9,7 @@ configuration.ts
 encoder.ts
 git_push.sh
 index.ts
+model/articleCreateDTO.ts
 model/articleDTO.ts
 model/articleUpdateDTO.ts
 model/models.ts

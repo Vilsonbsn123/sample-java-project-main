@@ -15,14 +15,14 @@ import { ArticleDTO } from './articleDTO';
 export interface PageArticleDTO { 
     totalPages?: number;
     totalElements?: number;
-    pageable?: PageableObject;
-    numberOfElements?: number;
-    first?: boolean;
-    last?: boolean;
     size?: number;
     content?: Array<ArticleDTO>;
     number?: number;
     sort?: SortObject;
+    first?: boolean;
+    last?: boolean;
+    numberOfElements?: number;
+    pageable?: PageableObject;
     empty?: boolean;
 }
 

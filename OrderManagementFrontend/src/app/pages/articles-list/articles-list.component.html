@@ -1,6 +1,10 @@
 <h1>{{ "articles.list.title" | translate }}</h1>
 <div *ngIf="loading">{{ "articles.list.loading" | translate }}</div>
 <div *ngIf="error" class="error">{{ error }}</div>
+<div *ngIf="canCreate() && !loading" class="create">
+  <button mat-stroked-button color="primary" (click)="openCreate()"
+          >{{ 'articles.details.create' | translate }}</button>
+</div>
 
 <table mat-table [dataSource]="articles" class="mat-elevation-z8">
     <ng-container matColumnDef="id">

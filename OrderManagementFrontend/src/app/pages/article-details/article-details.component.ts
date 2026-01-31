@@ -6,7 +6,7 @@ import { ArticleDTO } from '../../generated/ordermanagement/model/models';
 import {TranslatePipe} from "@ngx-translate/core";
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { EditArticleDialogComponent } from './edit-article-dialog/edit-article-dialog.component';
+import { EditArticleDialogComponent } from '../../dialogs/edit-article-dialog/edit-article-dialog.component';
 import {AuthService} from "../../auth.service";
 
 @Component({
