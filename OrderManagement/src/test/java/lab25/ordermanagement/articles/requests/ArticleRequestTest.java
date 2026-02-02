@@ -1,8 +1,10 @@
 package lab25.ordermanagement.articles.requests;
 
+import lab25.ordermanagement.articles.dto.ArticleCreateDTO;
 import lab25.ordermanagement.articles.enums.ArticleType;
 import lab25.ordermanagement.articles.models.ArticleEntity;
 import lab25.ordermanagement.articles.repositories.ArticleRepository;
+import lab25.ordermanagement.articles.stubs.ArticleCreateDTOStub;
 import lab25.ordermanagement.config.BaseTest;
 import lab25.ordermanagement.config.IntegrationTest;
 import org.junit.jupiter.api.AfterEach;
@@ -135,6 +137,39 @@ public class ArticleRequestTest extends BaseTest {
             assertEquals(ArticleType.DIGITAL_PRODUCT, article.getArticleType());
             assertEquals("99999", article.getArticleNumber());
             assertEquals("new description", article.getDescription());
+        });
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
+    void createArticle_createsArticle() throws Exception {
+        ArticleCreateDTO articleCreateDTO3 = ArticleCreateDTOStub.build(3);
+        String requestBody =
+                "{\n" +
+                "  \"name\": \""+articleCreateDTO3.name()+"\",\n" +
+                "  \"type\": \""+articleCreateDTO3.type().name()+"\",\n" +
+                "  \"articleNumber\": \""+articleCreateDTO3.articleNumber()+"\",\n" +
+                "  \"description\": \""+articleCreateDTO3.description()+"\"\n" +
+                "}";
+        Long newId = article2.getId()+1;
+
+        mockMvc.perform(post("/articles/")
+                        .contentType("application/json")
+                        .content(requestBody)
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(newId))
+                .andExpect(jsonPath("$.name").value(articleCreateDTO3.name()))
+                .andExpect(jsonPath("$.type").value(articleCreateDTO3.type().name()))
+                .andExpect(jsonPath("$.articleNumber").value(articleCreateDTO3.articleNumber()))
+                .andExpect(jsonPath("$.description").value(articleCreateDTO3.description()))
+        ;
+
+        this.articleRepository.findById(newId).ifPresent(article3 -> {
+            assertEquals(articleCreateDTO3.name(), article3.getName());
+            assertEquals(articleCreateDTO3.type(), article3.getArticleType());
+            assertEquals(articleCreateDTO3.articleNumber(), article3.getArticleNumber());
+            assertEquals(articleCreateDTO3.description(), article3.getDescription());
         });
     }
 }
